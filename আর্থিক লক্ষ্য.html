@@ -90,7 +90,7 @@ input,select{width:100%;font-size:17px;padding:10px 12px;border:1px solid var(--
 </div>
 <div class="grid more" id="more">
 <button class="ic" data-a="hist"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>ইতিহাস</button>
-<button class="ic" data-a="csv" id="csvb" hidden><span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>CSV এক্সপোর্ট</button>
+<button class="ic" data-a="csv" id="csvb"><span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>CSV এক্সপোর্ট</button>
 <button class="ic" data-a="rst"><span><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>সব মুছুন</button>
 </div>
 <button class="mbtn" id="mb">আরো দেখুন</button>
@@ -151,10 +151,15 @@ function u(){var a=num('a');$('r').innerHTML=a?'<div><span>প্রয়োজ
 $('a').oninput=u;u();$('ok').onclick=function(){S.income=num('a');save();close()}},
 hist:function(){$('hh').scrollIntoView({behavior:'smooth'})},
 rst:function(){form('সব ডেটা মুছবেন?','<p style="line-height:1.7;margin:0">সব লক্ষ্য আর লেনদেন মুছে যাবে।</p>','হ্যাঁ, মুছুন');$('ok').onclick=function(){S={goals:[],log:[],income:0};save();close();render()}},
-csv:function(){if(!dl)return;if(!S.log.length){msg('এক্সপোর্ট করার মতো লেনদেন নেই।');return}
+csv:function(){if(!S.log.length){msg('এক্সপোর্ট করার মতো লেনদেন নেই।');return}
 var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
 var c=[['তারিখ','ধরন','টাকা','বিবরণ']].concat(S.log.map(function(e){return [e.d,e.k,e.a,e.n]}));
-dl.save({filename:'financial_goal.csv',data:'\uFEFF'+c.map(function(r){return r.map(q).join(',')}).join('\r\n')}).then(function(){msg('CSV সেভ হয়েছে।')}).catch(function(){msg('CSV সেভ করা যায়নি।')})}
+var data='\uFEFF'+c.map(function(r){return r.map(q).join(',')}).join('\r\n');
+if(window.AndroidApp&&typeof window.AndroidApp.saveCsv==='function'){
+try{if(window.AndroidApp.saveCsv('financial_goal.csv',data))msg('CSV এক্সপোর্ট শুরু হয়েছে।');else msg('CSV সেভ করা যায়নি।')}catch(e){msg('CSV সেভ করা যায়নি।')}
+return}
+if(dl){dl.save({filename:'financial_goal.csv',data:data}).then(function(){msg('CSV সেভ হয়েছে।')}).catch(function(){msg('CSV সেভ করা যায়নি।')});return}
+try{var blob=new Blob([data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='financial_goal.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);msg('CSV এক্সপোর্ট শুরু হয়েছে।')}catch(e){msg('CSV সেভ করা যায়নি।')}}
 };
 function msg(t){$('msg').textContent=t}
 document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){act[b.dataset.a]()}});
@@ -163,7 +168,7 @@ $('mb').onclick=function(){var m=$('more');m.classList.toggle('show');$('mb').te
 $('ov').onclick=function(e){if(e.target===$('ov'))close()};
 document.onkeydown=function(e){if(e.key==='Escape')close()};
 var dl=null;
-if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d){dl=d;$('csvb').hidden=false}}).catch(function(){})}
+if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d)dl=d}).catch(function(){})}
 render();
 if('serviceWorker' in navigator){
 window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
