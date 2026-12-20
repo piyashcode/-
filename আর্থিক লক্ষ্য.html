@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আর্থিক লক্ষ্য</title>
+<meta name="claude:search" content="Bengali financial goal and savings tracker app with a mobile-wallet style layout. Pink header showing total saved, quick action icons to add a goal, deposit, log an expense and plan a 50/30/20 budget, tip cards, goal progress bars, history and CSV export. Light and dark look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf1f6;--card:#fff;--ink:#2b1620;--muted:#6f5560;--line:#f0d5e0;--pink:#e2136e;--pink2:#ff5c9d;--soft:#fde3ee;--blue:#1d5fa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1017;--card:#2a1822;--ink:#fbe9f1;--muted:#c9a6b6;--line:#4a2a3a;--pink:#ff5c9d;--pink2:#e2136e;--soft:#3b1f2e;--blue:#7db7f2}}
+:root[data-theme="dark"]{--bg:#1d1017;--card:#2a1822;--ink:#fbe9f1;--muted:#c9a6b6;--line:#4a2a3a;--pink:#ff5c9d;--pink2:#e2136e;--soft:#3b1f2e;--blue:#7db7f2}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6}
+button{cursor:pointer;color:inherit;font-size:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.hero{background:linear-gradient(160deg,#e2136e,#ff5c9d);color:#fff;padding:22px 20px 64px}
+.hero h1{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.5}
+.big{font-size:40px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.hero p{margin:2px 0 0;font-size:16px;line-height:1.6;opacity:.95}
+.hbar{height:10px;background:rgba(255,255,255,.35);border-radius:5px;margin-top:12px;overflow:hidden}
+.hbar i{display:block;height:100%;background:#fff;border-radius:5px;width:0;transition:width .3s}
+.sheet{background:var(--bg);border-radius:24px 24px 0 0;margin-top:-30px;padding:20px 14px 8px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ic{background:none;border:0;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.ic span{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.ic svg{width:28px;height:28px;stroke:var(--pink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more{display:none;margin-top:10px}
+.more.show{display:grid}
+.mbtn{display:block;margin:10px auto 0;background:var(--card);border:1px solid var(--line);color:var(--pink);border-radius:10px;padding:6px 18px;font-weight:500}
+.tips{display:flex;gap:10px;overflow-x:auto;padding:16px 14px 6px;scroll-snap-type:x proximity;scroll-padding-left:14px}
+.tip{flex:0 0 72%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.6}
+.tip b{display:block;color:var(--pink);font-weight:600;margin-bottom:2px}
+h2{margin:18px 14px 8px;font-size:19px;font-weight:600;line-height:1.5}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 14px 10px}
+.goal .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.goal b{font-weight:600;overflow-wrap:anywhere}
+.goal .p{color:var(--pink);font-weight:600;flex:none}
+.goal small{display:block;color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:2px}
+.track{height:10px;background:var(--soft);border-radius:5px;margin:8px 0;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#e2136e,#ff5c9d);border-radius:5px}
+.empty{margin:0 14px;color:var(--muted);line-height:1.7}
+.log{margin:0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.log div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.log div:last-child{border-bottom:0}
+.log span{overflow-wrap:anywhere}.log em{font-style:normal;font-weight:600;flex:none}
+.in{color:#1b9a55}.out{color:#d23a3a}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--pink);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;display:flex;justify-content:center}
+.bar button{width:100%;max-width:488px;background:#fff;color:#e2136e;border:0;border-radius:10px;padding:11px;font-weight:600;line-height:1.5}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.ov.show{display:flex}
+.md{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto}
+.md h3{margin:0 0 12px;font-size:20px;font-weight:600;line-height:1.5}
+label{display:block;font-size:15px;color:var(--muted);margin:10px 0 4px;line-height:1.5}
+input,select{width:100%;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);line-height:1.5}
+.btns{display:flex;gap:10px;margin-top:16px}
+.btns button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:none;font-weight:500;line-height:1.5}
+.btns .ok{background:var(--pink);border-color:var(--pink);color:#fff}
+.res{margin-top:12px;line-height:1.8}.res div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+#msg{margin:10px 14px 0;color:var(--muted);font-size:14.5px;min-height:1.5em;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.hbar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hero">
+<h1>আর্থিক লক্ষ্য</h1>
+<div class="big" id="tot">৳ ০</div>
+<p id="sub"></p>
+<div class="hbar"><i id="hb"></i></div>
+</div>
+<div class="sheet">
+<div class="grid">
+<button class="ic" data-a="goal"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg></span>নতুন লক্ষ্য</button>
+<button class="ic" data-a="dep"><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M12 9v7M8.5 12.5H15.5"/></svg></span>জমা দিন</button>
+<button class="ic" data-a="exp"><span><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 11H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>খরচ লিখুন</button>
+<button class="ic" data-a="bud"><span><svg viewBox="0 0 24 24"><path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/></svg></span>বাজেট</button>
+</div>
+<div class="grid more" id="more">
+<button class="ic" data-a="hist"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>ইতিহাস</button>
+<button class="ic" data-a="csv" id="csvb" hidden><span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>CSV এক্সপোর্ট</button>
+<button class="ic" data-a="rst"><span><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>সব মুছুন</button>
+</div>
+<button class="mbtn" id="mb">আরো দেখুন</button>
+</div>
+
+<div class="tips">
+<div class="tip"><b>আগে সঞ্চয়</b>আয় পেলেই আগে সঞ্চয় আলাদা করো, বাকিটা খরচ করো।</div>
+<div class="tip"><b>জরুরি তহবিল</b>প্রথমে ১ মাসের খরচ, তারপর ৩ মাসের খরচ জমাও।</div>
+<div class="tip"><b>৫০/৩০/২০</b>৫০% প্রয়োজন, ৩০% চাওয়া, ২০% সঞ্চয়।</div>
+</div>
+
+<h2>আমার লক্ষ্য</h2>
+<div id="goals"></div>
+<h2 id="hh">সাম্প্রতিক লেনদেন</h2>
+<div id="log"></div>
+<div id="msg" role="status"></div>
+</div>
+
+<div class="bar"><button id="quick">জমা দিন</button></div>
+<div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+
+<script>
+var KEY='fin-goal-v1',S={goals:[],log:[],income:0};
+try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.goals)S=x}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function tk(n){return '৳ '+Number(n).toLocaleString('bn-BD',{maximumFractionDigits:0})}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function render(){
+var sv=0,tg=0;S.goals.forEach(function(g){sv+=g.s;tg+=g.t});
+var p=tg?Math.min(100,Math.round(sv/tg*100)):0;
+$('tot').textContent=tk(sv);
+$('sub').textContent=tg?('মোট লক্ষ্য '+tk(tg)+' · '+bn(p)+'% পূর্ণ'):'প্রথম লক্ষ্য যোগ করো';
+$('hb').style.width=p+'%';
+var G=$('goals');
+if(!S.goals.length)G.innerHTML='<p class="empty">এখনও কোনো লক্ষ্য নেই। "নতুন লক্ষ্য" চাপো।</p>';
+else G.innerHTML=S.goals.map(function(g){var q=Math.min(100,Math.round(g.s/g.t*100));
+return '<div class="goal"><div class="t"><b>'+esc(g.n)+'</b><span class="p">'+bn(q)+'%</span></div><div class="track"><i style="width:'+q+'%"></i></div><small>জমা '+tk(g.s)+' / লক্ষ্য '+tk(g.t)+(g.s>=g.t?' · লক্ষ্য পূর্ণ!':' · বাকি '+tk(g.t-g.s))+'</small></div>'}).join('');
+var L=S.log.slice(-10).reverse();
+$('log').innerHTML=L.length?'<div class="log">'+L.map(function(e){return '<div><span>'+esc(e.n)+'<small style="display:block;color:var(--muted);font-size:13.5px">'+e.d+'</small></span><em class="'+(e.k==='জমা'?'in':'out')+'">'+(e.k==='জমা'?'+':'−')+tk(e.a)+'</em></div>'}).join('')+'</div>':'<p class="empty">এখনও কোনো লেনদেন নেই।</p>';
+}
+function open(h){$('md').innerHTML=h;$('ov').classList.add('show');var f=$('md').querySelector('input,select');if(f)f.focus()}
+function close(){$('ov').classList.remove('show')}
+function num(id){var v=parseFloat(String($(id).value).replace(/[^\d.]/g,''));return isFinite(v)&&v>0?v:0}
+function form(t,body,ok){open('<h3>'+t+'</h3>'+body+'<div class="btns"><button id="cn">বাতিল</button><button class="ok" id="ok">'+ok+'</button></div>');$('cn').onclick=close}
+var act={
+goal:function(){form('নতুন লক্ষ্য','<label for="n">লক্ষ্যের নাম</label><input id="n" placeholder="যেমন: ল্যাপটপ">'+'<label for="a">কত টাকা লাগবে</label><input id="a" inputmode="numeric" placeholder="২০০০০">','যোগ করো');
+$('ok').onclick=function(){var n=$('n').value.trim(),a=num('a');if(!n||!a){$('n').focus();return}S.goals.push({id:Date.now(),n:n,t:a,s:0});save();close();render()}},
+dep:function(){if(!S.goals.length){msg('আগে একটা লক্ষ্য যোগ করো।');act.goal();return}
+form('জমা দিন','<label for="g">কোন লক্ষ্যে</label><select id="g">'+S.goals.map(function(g,i){return '<option value="'+i+'">'+esc(g.n)+'</option>'}).join('')+'</select><label for="a">টাকা</label><input id="a" inputmode="numeric" placeholder="৫০০">','জমা করো');
+$('ok').onclick=function(){var a=num('a');if(!a){$('a').focus();return}var g=S.goals[+$('g').value];g.s+=a;S.log.push({d:today(),k:'জমা',a:a,n:g.n});save();close();render()}},
+exp:function(){form('খরচ লিখুন','<label for="n">কীসের খরচ</label><input id="n" placeholder="যেমন: খাবার">'+'<label for="a">টাকা</label><input id="a" inputmode="numeric" placeholder="১২০">','সেভ করো');
+$('ok').onclick=function(){var a=num('a');if(!a){$('a').focus();return}S.log.push({d:today(),k:'খরচ',a:a,n:$('n').value.trim()||'খরচ'});save();close();render()}},
+bud:function(){form('মাসিক বাজেট (৫০/৩০/২০)','<label for="a">মাসিক আয় বা হাতখরচ</label><input id="a" inputmode="numeric" value="'+(S.income||'')+'" placeholder="১০০০০"><div class="res" id="r"></div>','সেভ করো');
+function u(){var a=num('a');$('r').innerHTML=a?'<div><span>প্রয়োজন (৫০%)</span><b>'+tk(a*.5)+'</b></div><div><span>চাওয়া (৩০%)</span><b>'+tk(a*.3)+'</b></div><div><span>সঞ্চয় (২০%)</span><b>'+tk(a*.2)+'</b></div>':''}
+$('a').oninput=u;u();$('ok').onclick=function(){S.income=num('a');save();close()}},
+hist:function(){$('hh').scrollIntoView({behavior:'smooth'})},
+rst:function(){form('সব ডেটা মুছবেন?','<p style="line-height:1.7;margin:0">সব লক্ষ্য আর লেনদেন মুছে যাবে।</p>','হ্যাঁ, মুছুন');$('ok').onclick=function(){S={goals:[],log:[],income:0};save();close();render()}},
+csv:function(){if(!dl)return;if(!S.log.length){msg('এক্সপোর্ট করার মতো লেনদেন নেই।');return}
+var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+var c=[['তারিখ','ধরন','টাকা','বিবরণ']].concat(S.log.map(function(e){return [e.d,e.k,e.a,e.n]}));
+dl.save({filename:'financial_goal.csv',data:'\uFEFF'+c.map(function(r){return r.map(q).join(',')}).join('\r\n')}).then(function(){msg('CSV সেভ হয়েছে।')}).catch(function(){msg('CSV সেভ করা যায়নি।')})}
+};
+function msg(t){$('msg').textContent=t}
+document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){act[b.dataset.a]()}});
+$('quick').onclick=function(){act.dep()};
+$('mb').onclick=function(){var m=$('more');m.classList.toggle('show');$('mb').textContent=m.classList.contains('show')?'কম দেখুন':'আরো দেখুন'};
+$('ov').onclick=function(e){if(e.target===$('ov'))close()};
+document.onkeydown=function(e){if(e.key==='Escape')close()};
+var dl=null;
+if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d){dl=d;$('csvb').hidden=false}}).catch(function(){})}
+render();
+</script>
+</body>
+</html>
