@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="আর্থিক লক্ষ্য লোগো">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="12" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2136e"/>
+      <stop offset="1" stop-color="#ff5c9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#fff" stroke-width="10"/>
+  <circle cx="64" cy="64" r="15" fill="#fff"/>
+  <path d="M64 26v23M64 79v23M26 64h23M79 64h23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M64 64l28-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="92" cy="36" r="7" fill="#fff"/>
+</svg>

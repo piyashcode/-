@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>আর্থিক লক্ষ্য</title>
+<link rel="icon" href="app-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app-logo.svg">
 <meta name="claude:search" content="Bengali financial goal and savings tracker app with a mobile-wallet style layout. Pink header showing total saved, quick action icons to add a goal, deposit, log an expense and plan a 50/30/20 budget, tip cards, goal progress bars, history and CSV export. Light and dark look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +22,8 @@ button{cursor:pointer;color:inherit;font-size:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .app{max-width:520px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .hero{background:linear-gradient(160deg,#e2136e,#ff5c9d);color:#fff;padding:22px 20px 64px}
-.hero h1{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.5}
+.hero h1{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.5;display:flex;align-items:center;gap:10px}
+.app-logo{width:38px;height:38px;border-radius:10px;box-shadow:0 4px 12px rgba(90,8,43,.18);flex:none}
 .big{font-size:40px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .hero p{margin:2px 0 0;font-size:16px;line-height:1.6;opacity:.95}
 .hbar{height:10px;background:rgba(255,255,255,.35);border-radius:5px;margin-top:12px;overflow:hidden}
@@ -69,7 +72,7 @@ input,select{width:100%;font-size:17px;padding:10px 12px;border:1px solid var(--
 <body>
 <div class="app">
 <div class="hero">
-<h1>আর্থিক লক্ষ্য</h1>
+<h1><img class="app-logo" src="app-logo.svg" alt="" aria-hidden="true">আর্থিক লক্ষ্য</h1>
 <div class="big" id="tot">৳ ০</div>
 <p id="sub"></p>
 <div class="hbar"><i id="hb"></i></div>
