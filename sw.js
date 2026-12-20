@@ -1,9 +1,11 @@
-const CACHE_NAME = 'arthik-lokkho-v1';
+const CACHE_NAME = 'arthik-lokkho-v2';
 const APP_FILES = [
   './',
   './index.html',
   './আর্থিক লক্ষ্য.html',
   './app-logo.svg',
+  './app-icon-192.png',
+  './app-icon-512.png',
   './manifest.webmanifest'
 ];
 
