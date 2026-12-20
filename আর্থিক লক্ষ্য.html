@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>আর্থিক লক্ষ্য</title>
+<meta name="theme-color" content="#e2136e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="app-logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="app-logo.svg">
 <meta name="claude:search" content="Bengali financial goal and savings tracker app with a mobile-wallet style layout. Pink header showing total saved, quick action icons to add a goal, deposit, log an expense and plan a 50/30/20 budget, tip cards, goal progress bars, history and CSV export. Light and dark look.">
@@ -161,6 +165,9 @@ document.onkeydown=function(e){if(e.key==='Escape')close()};
 var dl=null;
 if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d){dl=d;$('csvb').hidden=false}}).catch(function(){})}
 render();
+if('serviceWorker' in navigator){
+window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
+}
 </script>
 </body>
 </html>

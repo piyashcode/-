@@ -1,0 +1,18 @@
+{
+  "name": "আর্থিক লক্ষ্য",
+  "short_name": "আর্থিক লক্ষ্য",
+  "description": "সঞ্চয় লক্ষ্য এবং ব্যক্তিগত বাজেট ট্র্যাকার",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf1f6",
+  "theme_color": "#e2136e",
+  "icons": [
+    {
+      "src": "app-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
